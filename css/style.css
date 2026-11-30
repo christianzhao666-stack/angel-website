@@ -71,7 +71,7 @@
   --container:   1200px;     /* 内容最大宽度 */
   --gutter:      40px;       /* 左右留白 */
   --section-y:   144px;      /* 区块上下留白（大量留白 = 克制、高级） */
-  --header-h:    76px;       /* 页头高度 */
+  --header-h:    88px;       /* 页头高度（2026-10-26 随 Logo 放大调高：76px → 88px） */
 }
 
 
@@ -219,10 +219,10 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
    - backdrop-filter: blur：把页头背后的照片轻轻模糊，导航文字更好读
    - text-shadow：给浅色文字加一点点阴影，照片亮的地方也看得清 */
 .site-header.is-over-hero {
-  background: rgba(18, 18, 18, 0.24);
-  border-bottom-color: rgba(184, 154, 94, 0.22);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 17, 20, 0.30);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .site-header.is-over-hero .main-nav a,
 .site-header.is-over-hero .lang-switch a { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
@@ -233,18 +233,22 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
   min-height: 100svh;
   max-height: calc(920px + var(--header-h));
 }
-.header-overlay .hero-inner { padding-top: calc(120px + var(--header-h)); }
+.header-overlay .hero-inner { padding-top: calc(96px + var(--header-h)); }
 .header-inner {
   height: var(--header-h);
   display: flex;             /* 横向排列：Logo | 导航 | 语言 */
   align-items: center;
   gap: 48px;
 }
-.brand img { height: 30px; width: auto; }
+.brand img {
+  height: 49px;   /* 2026-10-27 加上底部等宽公司全名脚注后高度由 38px 调为 49px，保持 ANGEL 主字标宽度 203px 不变 */
+  width: auto;
+  filter: none;   /* 2026-10-27 方案 C：字不描边、无外阴影，纯粹内部填充透明度渐变白 */
+}
 
 .main-nav {
   display: flex;
-  gap: 40px;
+  gap: 44px;
   margin-left: auto;         /* 把导航推到右边 */
 }
 /* 导航文字（2026-10-23 加粗加亮）：
@@ -254,7 +258,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
    - letter-spacing 0.2em → 0.18em：字变粗后字距略收，仍保持优雅的宽字距 */
 .main-nav a,
 .lang-switch a {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;       /* 2026-10-26 导航字号略调大：13px → 14px */
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -268,8 +272,8 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
 .lang-switch {
   display: flex;
-  gap: 14px;
-  padding-left: 32px;
+  gap: 16px;
+  padding-left: 36px;
   border-left: 1px solid var(--rule-dark);   /* 和导航之间的竖线 */
 }
 .lang-switch a { letter-spacing: 0.08em; }
@@ -279,24 +283,27 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
 /* =====================================================================
    4-2. 首屏 Hero
-   ===================================================================== */
+   ================================================================----- */
 .hero {
-  position: relative;
   min-height: calc(100vh - var(--header-h));   /* 占满第一屏 */
   min-height: calc(100svh - var(--header-h));  /* 手机浏览器更准确的写法 */
   max-height: 920px;
   display: flex;
-  align-items: flex-end;     /* 文字放在下方 */
+  align-items: flex-end;   /* 文字靠下放，上方留出大片空间展示仓库照片 */
   color: var(--on-dark);
-  /* 背景 = 渐变遮罩（左深右浅，保证文字清晰）+ 真实仓库照片 */
+  /* 背景 = 渐变遮罩（左深右浅，保证文字清晰）+ 真实仓库照片
+     2026-10-23 微调：顶部再加一层极淡的从上往下暗角（170px 高），配合半透明页头，导航文字更稳 */
   background:
-    linear-gradient(90deg, rgba(18,18,18,.94) 0%, rgba(18,18,18,.78) 38%, rgba(18,18,18,.28) 75%, rgba(18,18,18,.18) 100%),
+    linear-gradient(90deg, rgba(18,18,18,.94) 0%, rgba(18,18,18,.78) 42%, rgba(18,18,18,.22) 76%, rgba(18,18,18,.15) 100%),
     linear-gradient(0deg, rgba(18,18,18,.85) 0%, rgba(18,18,18,0) 40%),
-    linear-gradient(180deg, rgba(18,18,18,.32) 0, rgba(18,18,18,0) 160px),   /* 2026-10-23 顶部淡遮罩：保护半透明页头上的导航文字 */
+    linear-gradient(180deg, rgba(18,18,18,.38) 0, rgba(18,18,18,0) 170px),
     url("../images/hero-factory.webp") center 55% / cover no-repeat;
-  background-color: var(--graphite);
+  background-color: var(--graphite);   /* 照片还没加载出来时的底色 */
 }
-.hero-inner { padding-top: 120px; padding-bottom: 112px; }
+.hero-inner {
+  padding-top: 96px;
+  padding-bottom: 64px;   /* 2026-10-23：原来 112px，下移 48px，让上方露出更多背景照片 */
+}
 
 .eyebrow {
   font-size: 0.75rem;
@@ -660,7 +667,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
   padding-top: 80px;
   padding-bottom: 64px;
 }
-.footer-brand img { height: 30px; width: auto; }   /* 与页头同尺寸、同文件 */
+.footer-brand img { height: 49px; width: auto; }   /* 与页头同尺寸、同文件（49px） */
 .footer-tagline {
   margin-top: 20px;
   font-family: var(--font-display);
@@ -906,7 +913,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
   :root {
     --gutter: 24px;
     --section-y: 96px;
-    --header-h: 112px;       /* 手机上导航换到第二行，页头变高 */
+    --header-h: 132px;       /* 手机上导航换到第二行，页头变高（含等宽脚注调至 132px） */
   }
 
   /* 页头：Logo + 语言在第一行，导航在第二行 */
@@ -914,28 +921,28 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
     height: auto;
     flex-wrap: wrap;
     gap: 0;
-    padding-top: 18px;
+    padding-top: 20px;
     padding-bottom: 0;
   }
-  .brand img { height: 24px; }
+  .brand img { height: 39px; }   /* 手机 Logo 含底部等宽脚注：30px → 39px，保持主字标同宽 */
   .lang-switch { margin-left: auto; padding-left: 0; border-left: 0; }
   .main-nav {
     order: 3;                /* 排到最后 = 第二行 */
     width: 100%;
-    margin: 16px 0 0;
-    padding: 14px 0;
+    margin: 18px 0 0;
+    padding: 16px 0;
     gap: 0;
     justify-content: space-between;
     border-top: 1px solid var(--rule-dark);
   }
-  .main-nav a { font-size: 0.75rem; letter-spacing: 0.14em; }   /* 手机：12px 粗体，字距略收，保证一行放得下 */
+  .main-nav a { font-size: 0.8125rem; letter-spacing: 0.13em; }   /* 手机导航略调大：12px → 13px */   /* 手机：12px 粗体，字距略收，保证一行放得下 */
 
   .grid-2,
   .brands-grid { grid-template-columns: 1fr; gap: 48px; }   /* 两栏变一栏 */
 
-  .hero { align-items: flex-end; }
-  .hero-inner { padding-top: 96px; padding-bottom: 64px; }
-  .header-overlay .hero-inner { padding-top: calc(96px + var(--header-h)); }
+  .hero { align-items: flex-start; max-height: none; }
+  .hero-inner { padding-top: 28px; padding-bottom: 56px; }
+  .header-overlay .hero-inner { padding-top: calc(72px + var(--header-h)); }
   .hero {
     /* 手机上遮罩改为从下往上，照片露出上半部分 */
     background:
@@ -1040,11 +1047,11 @@ html:lang(ja) {
 :lang(zh) .section-no, :lang(ja) .section-no,
 :lang(zh) .eyebrow, :lang(ja) .eyebrow,
 :lang(zh) .main-nav a, :lang(ja) .main-nav a { font-size: 0.8125rem; }
-/* 导航（中日文）：汉字再大一号，和英文导航同样醒目 */
+/* 导航（中日文）：汉字再大一号，和英文导航同样醒目（14px → 15px） */
 :lang(zh) .main-nav a, :lang(ja) .main-nav a,
-:lang(zh) .lang-switch a, :lang(ja) .lang-switch a { font-size: 0.875rem; }
+:lang(zh) .lang-switch a, :lang(ja) .lang-switch a { font-size: 0.9375rem; }
 @media (max-width: 960px) {
-  :lang(zh) .main-nav a, :lang(ja) .main-nav a { font-size: 0.8125rem; letter-spacing: 0.06em; }
+  :lang(zh) .main-nav a, :lang(ja) .main-nav a { font-size: 0.875rem; letter-spacing: 0.06em; }
 }
 
 /* —— 大标题：汉字比西文字母"重"，字号稍小、行距稍大 —— */
@@ -1074,3 +1081,180 @@ html:lang(ja) {
 }
 /* 中文、日文的段落：标点不出现在行首（浏览器默认已处理，这里写严格模式更讲究） */
 :lang(zh) p, :lang(ja) p { line-break: strict; }
+
+
+/* =====================================================================
+   4-11. IT-2 改版（2026-11-30）
+   - 十道工序：10 张卡片，每道工序一张图 .step-cards
+   - 工序视频：一段完整的横版视频 .flow
+   - 成品展示 + 型号合并：4 张卡片（照片 + 型号）.model-cards
+   ===================================================================== */
+/* —— 十道工序卡片：电脑 5 列 × 2 行 —— */
+.step-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 56px 24px;
+  counter-reset: step;
+}
+.step-cards li { counter-increment: step; display: flex; flex-direction: column; }
+.step-photo { margin: 0 0 20px; overflow: hidden; background: var(--paper-2); }
+.step-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+.step-cards h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-light);
+}
+/* 罗马数字编号放在标题前面，金色，和原来的步骤列表一致 */
+.step-cards h3::before {
+  content: counter(step, upper-roman);
+  display: block;
+  font-size: 0.875rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.step-cards p { font-size: 0.875rem; line-height: 1.65; color: var(--ink-muted); }
+:lang(zh) .step-cards h3, :lang(ja) .step-cards h3 { font-weight: 600; }
+
+/* —— 工序视频：横版 16:9，占满内容宽度 —— */
+.flow { border-top: 1px solid var(--rule-dark); }
+.flow .section-head-wide { margin-bottom: 56px; }
+.flow-media { margin: 0; }
+.flow-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  outline: 1px solid var(--rule-dark);
+  outline-offset: 12px;               /* 和原来的视频一样，外面一圈细金线"画框" */
+}
+.flow-media figcaption {
+  margin-top: 30px;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+:lang(zh) .flow-media figcaption, :lang(ja) .flow-media figcaption { letter-spacing: 0.1em; text-transform: none; }
+
+/* —— 成品展示：4 张卡片（电脑 2 × 2），每张 = 左边照片 + 右边型号 —— */
+.model-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 56px;
+}
+.model-card {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 32px;
+  align-items: start;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-light);
+}
+.model-photo { margin: 0; }
+.model-photo img,
+.model-ph {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.model-photo figcaption {
+  margin-top: 10px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+/* 占位框：还没有照片的类别，深色底 + 金色品牌字 */
+.model-ph {
+  background: var(--graphite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.model-ph .ph-brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.model-ph .ph-type {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+.model-ph small {
+  margin-top: 14px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--on-dark-muted);
+}
+.model-brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.model-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 8px 0 18px;
+}
+.model-list { list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; color: #33302B; }
+.model-list li { padding: 7px 0; border-bottom: 1px solid rgba(140, 116, 69, 0.18); }
+.model-list li:first-child { border-top: 1px solid rgba(140, 116, 69, 0.18); }
+.showcase-foot {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 48px;
+  border-top: 1px solid var(--rule-light);
+  padding-top: 28px;
+}
+.showcase-foot .brands-note { padding: 0; border-top: 0; }
+:lang(zh) .model-type, :lang(ja) .model-type,
+:lang(zh) .model-ph .ph-type, :lang(ja) .model-ph .ph-type,
+:lang(zh) .model-photo figcaption, :lang(ja) .model-photo figcaption { letter-spacing: 0.1em; text-transform: none; }
+
+@media (max-width: 1100px) {
+  .step-cards { grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+}
+@media (max-width: 960px) {
+  .model-cards { grid-template-columns: 1fr; gap: 48px; }
+  .flow-video { outline-offset: 8px; }
+}
+@media (max-width: 560px) {
+  .step-cards { grid-template-columns: 1fr; gap: 40px; }
+  .model-card { grid-template-columns: 1fr; gap: 20px; }
+}
