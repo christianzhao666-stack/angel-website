@@ -158,27 +158,21 @@
 
       <!-- 厂区航拍照片（公司自己拍摄）。宽幅 21:9，放在关于我们的下方 -->
       <div class="container">
-        <figure class="wide-photo">
-          <img src="../images/about-facility.webp" alt="Angel Musical 营口厂区航拍" width="1600" height="686" loading="lazy">
-          <figcaption>我们的厂区 · 营口</figcaption>
-        </figure>
-
-        <!-- 2026-10-23 新增：两张并排小图（办公楼正面 + 仓库）。
-             srcset = 同一张图的两个尺寸，sizes = 告诉浏览器图片大约显示多宽，浏览器自己挑最合适的那张 -->
-        <div class="photo-pair">
+        <!-- 2026-12-10：厂区展示改为两张图（屋顶修过的航拍 + 工厂大门），Chris 提供 -->
+        <div class="photo-pair facility-pair">
           <figure>
-            <img src="../images/gallery/about-front-960.webp"
-                 srcset="../images/gallery/about-front-480.webp 480w, ../images/gallery/about-front-960.webp 960w"
+            <img src="../images/gallery/facility-aerial-960.webp"
+                 srcset="../images/gallery/facility-aerial-480.webp 480w, ../images/gallery/facility-aerial-960.webp 960w, ../images/gallery/facility-aerial-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="Angel Musical 办公楼正面" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>办公楼</figcaption>
+                 alt="Angel Musical 营口厂区航拍" width="960" height="540" loading="lazy" decoding="async">
+            <figcaption>营口厂区</figcaption>
           </figure>
           <figure>
-            <img src="../images/gallery/about-warehouse-960.webp"
-                 srcset="../images/gallery/about-warehouse-480.webp 480w, ../images/gallery/about-warehouse-960.webp 960w"
+            <img src="../images/gallery/facility-gate-960.webp"
+                 srcset="../images/gallery/facility-gate-480.webp 480w, ../images/gallery/facility-gate-960.webp 960w, ../images/gallery/facility-gate-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="仓库通道两侧整齐摆放的包装纸箱" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>仓库</figcaption>
+                 alt="安琦乐器（辽宁）有限公司大门" width="960" height="720" loading="lazy" decoding="async">
+            <figcaption>工厂大门</figcaption>
           </figure>
         </div>
       </div>
@@ -354,89 +348,73 @@
           <p class="section-intro">雅马哈、卡瓦依，立式与三角钢琴。</p>
         </div>
 
-        <div class="model-cards">
-          <article class="model-card">
-            <figure class="model-photo">
-              <img src="../images/showcase/u3h-front-960.webp"
-                   srcset="../images/showcase/u3h-front-480.webp 480w, ../images/showcase/u3h-front-960.webp 960w, ../images/showcase/u3h-front-1600.webp 1600w"
-                   sizes="(max-width: 560px) 100vw, (max-width: 960px) 60vw, 330px"
-                   alt="雅马哈 U3H 立式钢琴正面，顶盖关闭" width="960" height="640" loading="lazy" decoding="async">
-              <figcaption>图：雅马哈 U3H</figcaption>
-            </figure>
-            <div class="model-info">
+        <div class="showcase-blocks">
+        <article class="showcase-block showcase-block-up">
+          <h3 class="showcase-type">立式钢琴</h3>
+          <div class="showcase-media">
+            <img src="../images/showcase/upright-keys-1000.webp"
+                 srcset="../images/showcase/upright-keys-600.webp 600w, ../images/showcase/upright-keys-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="黑色亮光雅马哈立式钢琴的键盘与金色 YAMAHA 标志特写" width="1000" height="874" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">立式</h3>
-              <ul class="model-list">
-                <li>U30MhC</li>
-                <li>UX30BiC</li>
-                <li>YU10SG</li>
-                <li>W3AWn</li>
-                <li>b113DMC</li>
+              <ul class="series-chips">
+                <li class="series-chip">U 系列</li>
+                <li class="series-chip">UX 系列</li>
+                <li class="series-chip">YU 系列</li>
+                <li class="series-chip">HQ 系列</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Yamaha grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Yamaha 三角 — 照片即将更新">
-                <span class="ph-brand">Yamaha</span><span class="ph-type">三角</span><small>照片即将更新</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
+              <p class="model-brand">Kawai</p>
+              <ul class="series-chips">
+                <li class="series-chip">US 系列</li>
+                <li class="series-chip">BL 系列</li>
+                <li class="series-chip">BS 系列</li>
+                <li class="series-chip">KS 系列</li>
+                <li class="series-chip">NS 系列</li>
+                <li class="series-chip">SA 系列</li>
+                <li class="series-chip">XO 系列</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase-block showcase-block-grand">
+          <h3 class="showcase-type">三角钢琴</h3>
+          <div class="showcase-media">
+            <img src="../images/showcase/grand-ironplate-1000.webp"
+                 srcset="../images/showcase/grand-ironplate-600.webp 600w, ../images/showcase/grand-ironplate-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="雅马哈三角钢琴内部的红铜色铁板与琴弦特写" width="1000" height="749" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">三角</h3>
-              <ul class="model-list">
-                <li>G2B</li>
-                <li>C1SN</li>
-                <li>C3XA</li>
-                <li>C7X</li>
-                <li>C2XCP</li>
+              <ul class="series-chips">
+                <li class="series-chip">G 系列</li>
+                <li class="series-chip">C 系列</li>
+                <li class="series-chip">A 系列</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai upright 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai 立式 — 照片即将更新">
-                <span class="ph-brand">Kawai</span><span class="ph-type">立式</span><small>照片即将更新</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
               <p class="model-brand">Kawai</p>
-              <h3 class="model-type">立式</h3>
-              <ul class="model-list">
-                <li>K-5</li>
-                <li>KL-90RB/S</li>
-                <li>Kb-15J</li>
-                <li>K-500</li>
-                <li>AE-80</li>
+              <ul class="series-chips">
+                <li class="series-chip">KG 系列</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai 三角 — 照片即将更新">
-                <span class="ph-brand">Kawai</span><span class="ph-type">三角</span><small>照片即将更新</small>
-              </div>
-            </figure>
-            <div class="model-info">
-              <p class="model-brand">Kawai</p>
-              <h3 class="model-type">三角</h3>
-              <ul class="model-list">
-                <li>GS-30M</li>
-                <li>RX-2A</li>
-                <li>RX-3A</li>
-                <li>RX-1G</li>
-                <li>RX-1H</li>
-              </ul>
-            </div>
-          </article>
+          </div>
+        </article>
         </div>
 
         <div class="showcase-foot">
-          <p class="brands-note">另有其他日本品牌的立式与三角钢琴可供选择。</p>
-          <a class="text-link" href="../products.html">查看全部型号 <span aria-hidden="true">→</span></a>
+          <p class="brands-note">更多在库类型可供选择，敬请咨询。<span class="stock-count">目前在库量 <strong>1,500</strong> 台</span></p>
+          <div class="showcase-actions">
+            <a class="btn btn-gold" href="#contact">索取库存单 / 联系我们</a>
+            <a class="text-link" href="../products.html">查看全部型号 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -538,6 +516,39 @@
         </dl>
 
       </div>
+
+      <div class="container inquiry" id="inquiry">
+        <div class="inquiry-head">
+          <h3 class="inquiry-title">在线询价 · 索取库存单</h3>
+          <p class="inquiry-intro">请留下贵司信息和需求，我们的销售团队会尽快通过邮件回复，并按需提供最新库存单。</p>
+        </div>
+        <form class="inquiry-form" data-inquiry-form data-lang="zh-cn" data-messages="{&quot;submit&quot;: &quot;提交询价&quot;, &quot;sending&quot;: &quot;发送中…&quot;, &quot;thanks&quot;: &quot;已收到，我们会尽快回复您。&quot;, &quot;invalid&quot;: &quot;请检查必填项和邮箱格式。&quot;, &quot;verify&quot;: &quot;请先完成人机验证。&quot;, &quot;verifyload&quot;: &quot;验证组件还在加载，请稍候再试。&quot;, &quot;error&quot;: &quot;发送失败，请稍后重试，或直接发送邮件给我们。&quot;, &quot;mailto&quot;: &quot;正在打开您的邮件程序，请在其中确认发送。如果没有弹出，请直接发送邮件至 {to}。&quot;, &quot;subject&quot;: &quot;询价&quot;}" novalidate>
+          <label class="f-company">公司名称<input type="text" name="company" autocomplete="organization" maxlength="120" required></label>
+          <label class="f-contact">联系人<input type="text" name="contact" autocomplete="name" maxlength="80" required></label>
+          <label class="f-email">邮箱<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+          <label class="f-phone">电话 / WhatsApp（选填）<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+          <label class="f-country">国家 / 地区<input type="text" name="country" autocomplete="country-name" maxlength="80" required></label>
+          <label class="f-type">需求类型
+            <select name="type" required>
+              <option value="">请选择</option>
+              <option value="upright">立式钢琴</option>
+              <option value="grand">三角钢琴</option>
+              <option value="both">立式和三角都需要</option>
+            </select>
+          </label>
+          <label class="f-message">留言 / 需求<textarea name="message" rows="6" maxlength="5000" placeholder="例如：申请最新库存单；想了解的品牌、系列与数量；目的港等。" required></textarea></label>
+          <!-- 防垃圾：隐藏的蜜罐栏位（真人看不到，机器人常会填）+ 提交时间检查 + Cloudflare Turnstile -->
+          <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <!-- TODO：在 Cloudflare 后台为本站新建一个 Turnstile 小组件，把 sitekey 填在 data-sitekey（密钥 secret 只放在 Pages 的环境变量里） -->
+          <div class="cf-turnstile f-captcha" data-sitekey="TURNSTILE_SITEKEY_TODO" data-action="inquiry" data-language="zh-cn" data-theme="dark"></div>
+          <p class="inquiry-hint">提交即表示同意我们使用这些信息回复您的咨询。我们不会向第三方披露。</p>
+          <div class="f-actions">
+            <button class="btn btn-gold" type="submit" data-submit>提交询价</button>
+            <p class="inquiry-status" data-status role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </div>
+
     </section>
 
   </main>
@@ -577,5 +588,6 @@
   <!-- 唯一的一段 JavaScript：只负责"滚动到视频附近时再加载并播放"。
        defer = 等页面内容加载完再运行，不拖慢首屏 -->
   <script src="../js/header.js" defer></script>  <!-- 首页页头半透明（2026-10-23） -->
+  <script src="../js/inquiry.js" defer></script>
 </body>
 </html>

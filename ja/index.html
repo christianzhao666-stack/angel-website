@@ -158,27 +158,21 @@
 
       <!-- 厂区航拍照片（公司自己拍摄）。宽幅 21:9，放在关于我们的下方 -->
       <div class="container">
-        <figure class="wide-photo">
-          <img src="../images/about-facility.webp" alt="営口にあるAngel Musicalの施設の空撮" width="1600" height="686" loading="lazy">
-          <figcaption>当社施設 · 営口</figcaption>
-        </figure>
-
-        <!-- 2026-10-23 新增：两张并排小图（办公楼正面 + 仓库）。
-             srcset = 同一张图的两个尺寸，sizes = 告诉浏览器图片大约显示多宽，浏览器自己挑最合适的那张 -->
-        <div class="photo-pair">
+        <!-- 2026-12-10：厂区展示改为两张图（屋顶修过的航拍 + 工厂大门），Chris 提供 -->
+        <div class="photo-pair facility-pair">
           <figure>
-            <img src="../images/gallery/about-front-960.webp"
-                 srcset="../images/gallery/about-front-480.webp 480w, ../images/gallery/about-front-960.webp 960w"
+            <img src="../images/gallery/facility-aerial-960.webp"
+                 srcset="../images/gallery/facility-aerial-480.webp 480w, ../images/gallery/facility-aerial-960.webp 960w, ../images/gallery/facility-aerial-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="Angel Musical 事務所棟の正面" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>事務所棟</figcaption>
+                 alt="営口にあるAngel Musicalの施設の空撮" width="960" height="540" loading="lazy" decoding="async">
+            <figcaption>営口の工場</figcaption>
           </figure>
           <figure>
-            <img src="../images/gallery/about-warehouse-960.webp"
-                 srcset="../images/gallery/about-warehouse-480.webp 480w, ../images/gallery/about-warehouse-960.webp 960w"
+            <img src="../images/gallery/facility-gate-960.webp"
+                 srcset="../images/gallery/facility-gate-480.webp 480w, ../images/gallery/facility-gate-960.webp 960w, ../images/gallery/facility-gate-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="梱包済みの段ボールが並ぶ倉庫の通路" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>倉庫</figcaption>
+                 alt="安琦楽器（遼寧）有限公司の正門" width="960" height="720" loading="lazy" decoding="async">
+            <figcaption>正門</figcaption>
           </figure>
         </div>
       </div>
@@ -354,89 +348,73 @@
           <p class="section-intro">ヤマハ、カワイ。アップライトとグランド。</p>
         </div>
 
-        <div class="model-cards">
-          <article class="model-card">
-            <figure class="model-photo">
-              <img src="../images/showcase/u3h-front-960.webp"
-                   srcset="../images/showcase/u3h-front-480.webp 480w, ../images/showcase/u3h-front-960.webp 960w, ../images/showcase/u3h-front-1600.webp 1600w"
-                   sizes="(max-width: 560px) 100vw, (max-width: 960px) 60vw, 330px"
-                   alt="ヤマハ U3H アップライトピアノの正面（屋根を閉じた状態）" width="960" height="640" loading="lazy" decoding="async">
-              <figcaption>写真：ヤマハ U3H</figcaption>
-            </figure>
-            <div class="model-info">
+        <div class="showcase-blocks">
+        <article class="showcase-block showcase-block-up">
+          <h3 class="showcase-type">アップライトピアノ</h3>
+          <div class="showcase-media">
+            <img src="../images/showcase/upright-keys-1000.webp"
+                 srcset="../images/showcase/upright-keys-600.webp 600w, ../images/showcase/upright-keys-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="黒艶のヤマハ・アップライトピアノの鍵盤と金色の YAMAHA ロゴ" width="1000" height="874" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">アップライト</h3>
-              <ul class="model-list">
-                <li>U30MhC</li>
-                <li>UX30BiC</li>
-                <li>YU10SG</li>
-                <li>W3AWn</li>
-                <li>b113DMC</li>
+              <ul class="series-chips">
+                <li class="series-chip">Uシリーズ</li>
+                <li class="series-chip">UXシリーズ</li>
+                <li class="series-chip">YUシリーズ</li>
+                <li class="series-chip">HQシリーズ</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Yamaha grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Yamaha グランド — 写真は近日公開">
-                <span class="ph-brand">Yamaha</span><span class="ph-type">グランド</span><small>写真は近日公開</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
+              <p class="model-brand">Kawai</p>
+              <ul class="series-chips">
+                <li class="series-chip">USシリーズ</li>
+                <li class="series-chip">BLシリーズ</li>
+                <li class="series-chip">BSシリーズ</li>
+                <li class="series-chip">KSシリーズ</li>
+                <li class="series-chip">NSシリーズ</li>
+                <li class="series-chip">SAシリーズ</li>
+                <li class="series-chip">XOシリーズ</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase-block showcase-block-grand">
+          <h3 class="showcase-type">グランドピアノ</h3>
+          <div class="showcase-media">
+            <img src="../images/showcase/grand-ironplate-1000.webp"
+                 srcset="../images/showcase/grand-ironplate-600.webp 600w, ../images/showcase/grand-ironplate-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="ヤマハ・グランドピアノ内部の銅色のフレームと弦のクローズアップ" width="1000" height="749" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">グランド</h3>
-              <ul class="model-list">
-                <li>G2B</li>
-                <li>C1SN</li>
-                <li>C3XA</li>
-                <li>C7X</li>
-                <li>C2XCP</li>
+              <ul class="series-chips">
+                <li class="series-chip">Gシリーズ</li>
+                <li class="series-chip">Cシリーズ</li>
+                <li class="series-chip">Aシリーズ</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai upright 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai アップライト — 写真は近日公開">
-                <span class="ph-brand">Kawai</span><span class="ph-type">アップライト</span><small>写真は近日公開</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
               <p class="model-brand">Kawai</p>
-              <h3 class="model-type">アップライト</h3>
-              <ul class="model-list">
-                <li>K-5</li>
-                <li>KL-90RB/S</li>
-                <li>Kb-15J</li>
-                <li>K-500</li>
-                <li>AE-80</li>
+              <ul class="series-chips">
+                <li class="series-chip">KGシリーズ</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai グランド — 写真は近日公開">
-                <span class="ph-brand">Kawai</span><span class="ph-type">グランド</span><small>写真は近日公開</small>
-              </div>
-            </figure>
-            <div class="model-info">
-              <p class="model-brand">Kawai</p>
-              <h3 class="model-type">グランド</h3>
-              <ul class="model-list">
-                <li>GS-30M</li>
-                <li>RX-2A</li>
-                <li>RX-3A</li>
-                <li>RX-1G</li>
-                <li>RX-1H</li>
-              </ul>
-            </div>
-          </article>
+          </div>
+        </article>
         </div>
 
         <div class="showcase-foot">
-          <p class="brands-note">その他の日本ブランドのアップライト・グランドピアノも取り扱っております。</p>
-          <a class="text-link" href="../products.html">全モデル一覧 <span aria-hidden="true">→</span></a>
+          <p class="brands-note">その他の在庫タイプも多数ございます。お気軽にお問い合わせください。<span class="stock-count">現在の在庫数 <strong>1,500</strong> 台</span></p>
+          <div class="showcase-actions">
+            <a class="btn btn-gold" href="#contact">在庫リストのご請求 / お問い合わせ</a>
+            <a class="text-link" href="../products.html">全モデル一覧 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -538,6 +516,39 @@
         </dl>
 
       </div>
+
+      <div class="container inquiry" id="inquiry">
+        <div class="inquiry-head">
+          <h3 class="inquiry-title">お問い合わせ · 在庫リストのご請求</h3>
+          <p class="inquiry-intro">貴社の情報とご要望をお知らせください。営業担当よりメールでご連絡し、最新の在庫リストをお送りします。</p>
+        </div>
+        <form class="inquiry-form" data-inquiry-form data-lang="ja" data-messages="{&quot;submit&quot;: &quot;送信する&quot;, &quot;sending&quot;: &quot;送信中…&quot;, &quot;thanks&quot;: &quot;受け付けました。できるだけ早くご連絡いたします。&quot;, &quot;invalid&quot;: &quot;必須項目とメールアドレスの形式をご確認ください。&quot;, &quot;verify&quot;: &quot;先に認証を完了してください。&quot;, &quot;verifyload&quot;: &quot;認証を読み込み中です。しばらくしてからもう一度お試しください。&quot;, &quot;error&quot;: &quot;送信できませんでした。しばらくしてから再度お試しいただくか、メールで直接ご連絡ください。&quot;, &quot;mailto&quot;: &quot;メールアプリを開いています。そちらで送信をご確認ください。開かない場合は {to} まで直接ご連絡ください。&quot;, &quot;subject&quot;: &quot;お問い合わせ&quot;}" novalidate>
+          <label class="f-company">会社名<input type="text" name="company" autocomplete="organization" maxlength="120" required></label>
+          <label class="f-contact">ご担当者名<input type="text" name="contact" autocomplete="name" maxlength="80" required></label>
+          <label class="f-email">メールアドレス<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+          <label class="f-phone">電話 / WhatsApp（任意）<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+          <label class="f-country">国・地域<input type="text" name="country" autocomplete="country-name" maxlength="80" required></label>
+          <label class="f-type">ご希望の種類
+            <select name="type" required>
+              <option value="">選択してください</option>
+              <option value="upright">アップライトピアノ</option>
+              <option value="grand">グランドピアノ</option>
+              <option value="both">アップライトとグランドの両方</option>
+            </select>
+          </label>
+          <label class="f-message">メッセージ / ご要望<textarea name="message" rows="6" maxlength="5000" placeholder="例：最新の在庫リストを希望／ご希望のブランド・シリーズ・台数／仕向港など" required></textarea></label>
+          <!-- 防垃圾：隐藏的蜜罐栏位（真人看不到，机器人常会填）+ 提交时间检查 + Cloudflare Turnstile -->
+          <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <!-- TODO：在 Cloudflare 后台为本站新建一个 Turnstile 小组件，把 sitekey 填在 data-sitekey（密钥 secret 只放在 Pages 的环境变量里） -->
+          <div class="cf-turnstile f-captcha" data-sitekey="TURNSTILE_SITEKEY_TODO" data-action="inquiry" data-language="ja" data-theme="dark"></div>
+          <p class="inquiry-hint">送信により、お問い合わせへの返信のためにこの情報を利用することに同意したものとします。第三者には提供しません。</p>
+          <div class="f-actions">
+            <button class="btn btn-gold" type="submit" data-submit>送信する</button>
+            <p class="inquiry-status" data-status role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </div>
+
     </section>
 
   </main>
@@ -577,5 +588,6 @@
   <!-- 唯一的一段 JavaScript：只负责"滚动到视频附近时再加载并播放"。
        defer = 等页面内容加载完再运行，不拖慢首屏 -->
   <script src="../js/header.js" defer></script>  <!-- 首页页头半透明（2026-10-23） -->
+  <script src="../js/inquiry.js" defer></script>
 </body>
 </html>

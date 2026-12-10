@@ -162,27 +162,21 @@
 
       <!-- 厂区航拍照片（公司自己拍摄）。宽幅 21:9，放在关于我们的下方 -->
       <div class="container">
-        <figure class="wide-photo">
-          <img src="images/about-facility.webp" alt="Aerial view of the Angel Musical facility in Yingkou" width="1600" height="686" loading="lazy">
-          <figcaption>Our facility, Yingkou</figcaption>
-        </figure>
-
-        <!-- 2026-10-23 新增：两张并排小图（办公楼正面 + 仓库）。
-             srcset = 同一张图的两个尺寸，sizes = 告诉浏览器图片大约显示多宽，浏览器自己挑最合适的那张 -->
-        <div class="photo-pair">
+        <!-- 2026-12-10：厂区展示改为两张图（屋顶修过的航拍 + 工厂大门），Chris 提供 -->
+        <div class="photo-pair facility-pair">
           <figure>
-            <img src="images/gallery/about-front-960.webp"
-                 srcset="images/gallery/about-front-480.webp 480w, images/gallery/about-front-960.webp 960w"
+            <img src="images/gallery/facility-aerial-960.webp"
+                 srcset="images/gallery/facility-aerial-480.webp 480w, images/gallery/facility-aerial-960.webp 960w, images/gallery/facility-aerial-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="Front of the Angel Musical office building" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>Office building</figcaption>
+                 alt="Aerial view of the Angel Musical facility in Yingkou" width="960" height="540" loading="lazy" decoding="async">
+            <figcaption>Our facility, Yingkou</figcaption>
           </figure>
           <figure>
-            <img src="images/gallery/about-warehouse-960.webp"
-                 srcset="images/gallery/about-warehouse-480.webp 480w, images/gallery/about-warehouse-960.webp 960w"
+            <img src="images/gallery/facility-gate-960.webp"
+                 srcset="images/gallery/facility-gate-480.webp 480w, images/gallery/facility-gate-960.webp 960w, images/gallery/facility-gate-1400.webp 1400w"
                  sizes="(max-width: 960px) 100vw, 580px"
-                 alt="Warehouse aisle lined with packed cartons" width="960" height="640" loading="lazy" decoding="async">
-            <figcaption>Warehouse</figcaption>
+                 alt="Main gate of Angel Musical Instrument (Liaoning) Co., Ltd." width="960" height="720" loading="lazy" decoding="async">
+            <figcaption>Main gate</figcaption>
           </figure>
         </div>
       </div>
@@ -359,89 +353,73 @@
           <p class="section-intro">Yamaha and Kawai, upright and grand.</p>
         </div>
 
-        <div class="model-cards">
-          <article class="model-card">
-            <figure class="model-photo">
-              <img src="images/showcase/u3h-front-960.webp"
-                   srcset="images/showcase/u3h-front-480.webp 480w, images/showcase/u3h-front-960.webp 960w, images/showcase/u3h-front-1600.webp 1600w"
-                   sizes="(max-width: 560px) 100vw, (max-width: 960px) 60vw, 330px"
-                   alt="Yamaha U3H upright piano, front view with the lid closed" width="960" height="640" loading="lazy" decoding="async">
-              <figcaption>Shown: Yamaha U3H</figcaption>
-            </figure>
-            <div class="model-info">
+        <div class="showcase-blocks">
+        <article class="showcase-block showcase-block-up">
+          <h3 class="showcase-type">Upright Pianos</h3>
+          <div class="showcase-media">
+            <img src="images/showcase/upright-keys-1000.webp"
+                 srcset="images/showcase/upright-keys-600.webp 600w, images/showcase/upright-keys-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="Close-up of a polished black Yamaha upright keyboard with the gold YAMAHA logo" width="1000" height="874" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">Upright</h3>
-              <ul class="model-list">
-                <li>U30MhC</li>
-                <li>UX30BiC</li>
-                <li>YU10SG</li>
-                <li>W3AWn</li>
-                <li>b113DMC</li>
+              <ul class="series-chips">
+                <li class="series-chip">U Series</li>
+                <li class="series-chip">UX Series</li>
+                <li class="series-chip">YU Series</li>
+                <li class="series-chip">HQ Series</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Yamaha grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Yamaha Grand — Photo coming soon">
-                <span class="ph-brand">Yamaha</span><span class="ph-type">Grand</span><small>Photo coming soon</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
+              <p class="model-brand">Kawai</p>
+              <ul class="series-chips">
+                <li class="series-chip">US Series</li>
+                <li class="series-chip">BL Series</li>
+                <li class="series-chip">BS Series</li>
+                <li class="series-chip">KS Series</li>
+                <li class="series-chip">NS Series</li>
+                <li class="series-chip">SA Series</li>
+                <li class="series-chip">XO Series</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase-block showcase-block-grand">
+          <h3 class="showcase-type">Grand Pianos</h3>
+          <div class="showcase-media">
+            <img src="images/showcase/grand-ironplate-1000.webp"
+                 srcset="images/showcase/grand-ironplate-600.webp 600w, images/showcase/grand-ironplate-1000.webp 1000w"
+                 sizes="(max-width: 960px) calc(100vw - 2 * var(--gutter)), 52vw"
+                 alt="Close-up of the copper iron plate and strings inside a Yamaha grand piano" width="1000" height="749" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-lists">
+            <div class="showcase-brand">
               <p class="model-brand">Yamaha</p>
-              <h3 class="model-type">Grand</h3>
-              <ul class="model-list">
-                <li>G2B</li>
-                <li>C1SN</li>
-                <li>C3XA</li>
-                <li>C7X</li>
-                <li>C2XCP</li>
+              <ul class="series-chips">
+                <li class="series-chip">G Series</li>
+                <li class="series-chip">C Series</li>
+                <li class="series-chip">A Series</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai upright 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai Upright — Photo coming soon">
-                <span class="ph-brand">Kawai</span><span class="ph-type">Upright</span><small>Photo coming soon</small>
-              </div>
-            </figure>
-            <div class="model-info">
+            <div class="showcase-brand">
               <p class="model-brand">Kawai</p>
-              <h3 class="model-type">Upright</h3>
-              <ul class="model-list">
-                <li>K-5</li>
-                <li>KL-90RB/S</li>
-                <li>Kb-15J</li>
-                <li>K-500</li>
-                <li>AE-80</li>
+              <ul class="series-chips">
+                <li class="series-chip">KG Series</li>
               </ul>
             </div>
-          </article>
-          <article class="model-card">
-            <!-- TODO：Kawai grand 的高清成品照还没有（等补拍），先放占位框 -->
-            <figure class="model-photo">
-              <div class="model-ph" role="img" aria-label="Kawai Grand — Photo coming soon">
-                <span class="ph-brand">Kawai</span><span class="ph-type">Grand</span><small>Photo coming soon</small>
-              </div>
-            </figure>
-            <div class="model-info">
-              <p class="model-brand">Kawai</p>
-              <h3 class="model-type">Grand</h3>
-              <ul class="model-list">
-                <li>GS-30M</li>
-                <li>RX-2A</li>
-                <li>RX-3A</li>
-                <li>RX-1G</li>
-                <li>RX-1H</li>
-              </ul>
-            </div>
-          </article>
+          </div>
+        </article>
         </div>
 
         <div class="showcase-foot">
-          <p class="brands-note">Other Japanese brands also available, upright and grand.</p>
-          <a class="text-link" href="products.html">View all models <span aria-hidden="true">→</span></a>
+          <p class="brands-note">More in-stock types available — please contact us. <span class="stock-count">Currently <strong>1,500</strong> pianos in stock</span></p>
+          <div class="showcase-actions">
+            <a class="btn btn-gold" href="#contact">Request stock list / Contact us</a>
+            <a class="text-link" href="products.html">View all models <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -553,6 +531,39 @@
         </dl>
 
       </div>
+
+      <div class="container inquiry" id="inquiry">
+        <div class="inquiry-head">
+          <h3 class="inquiry-title">Inquiry · Request our stock list</h3>
+          <p class="inquiry-intro">Leave your company details and requirements. Our sales team will reply by email and can send the latest stock list.</p>
+        </div>
+        <form class="inquiry-form" data-inquiry-form data-lang="en" data-messages="{&quot;submit&quot;: &quot;Send inquiry&quot;, &quot;sending&quot;: &quot;Sending…&quot;, &quot;thanks&quot;: &quot;Received. We will reply as soon as we can.&quot;, &quot;invalid&quot;: &quot;Please check the required fields and the email format.&quot;, &quot;verify&quot;: &quot;Please complete the human check first.&quot;, &quot;verifyload&quot;: &quot;The check is still loading. Please try again in a moment.&quot;, &quot;error&quot;: &quot;Could not send. Please try again later, or email us directly.&quot;, &quot;mailto&quot;: &quot;Opening your email app — please confirm the send there. If nothing opens, email us directly at {to}.&quot;, &quot;subject&quot;: &quot;Inquiry&quot;}" novalidate>
+          <label class="f-company">Company name<input type="text" name="company" autocomplete="organization" maxlength="120" required></label>
+          <label class="f-contact">Contact person<input type="text" name="contact" autocomplete="name" maxlength="80" required></label>
+          <label class="f-email">Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+          <label class="f-phone">Phone / WhatsApp (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+          <label class="f-country">Country / region<input type="text" name="country" autocomplete="country-name" maxlength="80" required></label>
+          <label class="f-type">Interested in
+            <select name="type" required>
+              <option value="">Please select</option>
+              <option value="upright">Upright pianos</option>
+              <option value="grand">Grand pianos</option>
+              <option value="both">Both upright and grand</option>
+            </select>
+          </label>
+          <label class="f-message">Message / requirements<textarea name="message" rows="6" maxlength="5000" placeholder="e.g. Please send the latest stock list; brands, series and quantities you need; destination port." required></textarea></label>
+          <!-- 防垃圾：隐藏的蜜罐栏位（真人看不到，机器人常会填）+ 提交时间检查 + Cloudflare Turnstile -->
+          <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <!-- TODO：在 Cloudflare 后台为本站新建一个 Turnstile 小组件，把 sitekey 填在 data-sitekey（密钥 secret 只放在 Pages 的环境变量里） -->
+          <div class="cf-turnstile f-captcha" data-sitekey="TURNSTILE_SITEKEY_TODO" data-action="inquiry" data-language="en" data-theme="dark"></div>
+          <p class="inquiry-hint">By submitting you agree that we may use this information to reply to your inquiry. We do not share it with third parties.</p>
+          <div class="f-actions">
+            <button class="btn btn-gold" type="submit" data-submit>Send inquiry</button>
+            <p class="inquiry-status" data-status role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </div>
+
     </section>
 
   </main>
@@ -592,5 +603,6 @@
   <!-- 唯一的一段 JavaScript：只负责"滚动到视频附近时再加载并播放"。
        defer = 等页面内容加载完再运行，不拖慢首屏 -->
   <script src="js/header.js" defer></script>  <!-- 首页页头半透明（2026-10-23） -->
+  <script src="js/inquiry.js" defer></script>
 </body>
 </html>
