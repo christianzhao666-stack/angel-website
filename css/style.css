@@ -1469,3 +1469,14 @@ html:lang(ja) {
 }
 /* 工序 I：卸货照（2048×1012），4:3 裁切偏右约 75%，集装箱与叉车、司机都在画面内（2026-12-10） */
 .step-photo img.step-photo-unload { object-position: 75% center; }
+
+/* 隐私政策页（子页面） */
+.legal { background: var(--paper, #f6f3ee); padding: 88px 0 104px; }
+.legal .section-title { margin-top: 10px; }
+.legal-updated { margin-top: 12px; font-size: 0.875rem; color: #6b655c; }
+.legal .prose { margin-top: 40px; max-width: 720px; }
+.legal .prose h2 { font-size: 1.25rem; margin: 2em 0 0.6em; color: #1d1b18; }
+.legal .prose ul { margin: 0.4em 0 0; padding-left: 1.3em; }
+.legal .prose li + li { margin-top: 0.35em; }
+.legal .legal-back { margin-top: 48px; }
+@media (max-width: 640px) { .legal { padding: 56px 0 72px; } }

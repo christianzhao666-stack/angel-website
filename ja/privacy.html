@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  =====================================================================
+  Angel Musical 首页原型（index.html）
+  ---------------------------------------------------------------------
+  这是网站的"骨架"：只负责内容和结构（标题、段落、图片、链接）。
+  所有"长什么样"（颜色、字体、间距、排版）都写在 css/style.css 里。
+  阅读顺序：从上到下 = 页面从上到下。
+  每个大区块都用 <section> 包起来，并配有中文注释说明用途。
+
+  ★ 这是【日文版】（ja/index.html），由英文版逐段翻译，结构和 ID 与英文版完全相同。
+    因为本文件在 ja/ 子文件夹里，图片、样式等共享文件的路径前面都加了 ../（上一级文件夹）。
+  ★ 标有 TODO 的地方是"待确认信息"，上线前必须替换成真实内容。
+  =====================================================================
+-->
+<html lang="ja">
+<head>
+  <!-- 字符编码：UTF-8 让中文、日文、英文都能正常显示 -->
+  <meta charset="utf-8">
+  <!-- 让手机按设备宽度显示页面，而不是缩小成电脑版 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 浏览器标签页标题 + 搜索引擎显示的标题 -->
+  <title>プライバシーポリシー | Angel Musical</title>
+  <!-- 搜索引擎结果里显示的简介（用的是现网站和资料表里的真实文案） -->
+  <meta name="description" content="Angel Musical Instrument (Liaoning) Co., Ltd.のプライバシーポリシー。お問い合わせフォームでお預かりする情報の取り扱いについてご説明します。">
+
+  <!-- 多语言版本声明（hreflang）：告诉搜索引擎这三个页面是同一内容的不同语言版本。
+       x-default = 默认版本（英文）。注意：angelmusical.com 域名还没绑定到新网站，绑定后即生效 -->
+  <link rel="alternate" hreflang="en" href="https://angelmusical.com/privacy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://angelmusical.com/zh/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://angelmusical.com/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://angelmusical.com/privacy.html">
+
+  <!-- 网站小图标（浏览器标签页上的那个 A）。SVG 清晰，PNG 作为兼容备用 -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+
+  <!-- 预加载首屏要用的字体和大图，让首屏更快出现 -->
+  <link rel="preload" href="../fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- 引入样式表：所有外观都在这里 -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 无障碍"跳到正文"链接：用键盘 Tab 键时才会出现，方便视障用户 -->
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- =================================================================
+       1. 页头 Header：Logo + 导航 + 语言切换
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <!-- Logo：点击回到首页。页头和页脚用的是同一个文件，保证全站统一
+           （2026-10-23 换成 Option A 几何钛金字标；文字已转成轮廓路径，任何电脑上显示都一样。
+            width/height 按 Option A 的比例 1770:348 写成 153×30，防止加载时页面跳动） -->
+      <a class="brand" href="index.html" aria-label="Angel Musical — ホーム">
+        <img src="../images/logo-angel-gold.svg" alt="ANGEL — Angel Musical Instrument (Liaoning) Co., Ltd." width="203" height="49">
+      </a>
+
+      <!-- 主导航：# 开头的链接会跳到本页对应的区块 -->
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a href="index.html#brands">製品</a>
+        <a href="index.html#process">整備の流れ</a>
+        <a href="index.html#about">会社概要</a>
+        <a href="index.html#contact">お問い合わせ</a>
+      </nav>
+
+      <!-- 语言切换：三个语言版本互相链接。
+           aria-current="page" 标记"当前所在的语言"，读屏软件会读出来，CSS 也用它把当前语言变成金色 -->
+      <div class="lang-switch" aria-label="言語">
+        <a href="../privacy.html" lang="en" hreflang="en">EN</a>
+        <a href="../zh/privacy.html" lang="zh-CN" hreflang="zh-CN">中</a>
+        <a href="privacy.html" lang="ja" hreflang="ja" aria-current="page">日</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- main：页面的主要内容都在这里面 -->
+  <main id="main">
+    <section class="legal">
+      <div class="container">
+        <p class="section-no">プライバシーポリシー</p>
+        <h1 class="section-title">プライバシーポリシー</h1>
+        <p class="legal-updated">最終更新：2026年12月</p>
+        <div class="prose">
+<p>本プライバシーポリシーは、Angel Musical Instrument (Liaoning) Co., Ltd.（以下「当社」）が、本ウェブサイトのお問い合わせフォームを通じてお預かりする情報の取り扱いについて説明するものです。</p>
+<h2>お問い合わせフォームでお預かりする情報</h2>
+<p>お問い合わせフォームでは、次の項目をご入力いただきます。</p>
+<ul><li>会社名</li><li>ご担当者名</li><li>メールアドレス</li><li>国・地域</li><li>ご希望の種類</li><li>メッセージ / ご要望</li></ul>
+<p>電話 / WhatsAppは任意でご入力いただけます。</p>
+<h2>利用目的</h2>
+<p>お預かりした情報は、お問い合わせへの返信（ご質問への回答や在庫リストのご送付など）のためにのみ利用します。</p>
+<h2>第三者への提供</h2>
+<p>当社は、お客様の情報を販売することはなく、第三者に提供することもありません。</p>
+<h2>お問い合わせ先</h2>
+<p>本ポリシーやお客様の情報についてご質問がある場合は、<a href="mailto:angelpiano7788@gmail.com">angelpiano7788&#64;gmail.com</a> までご連絡ください。</p>
+        </div>
+        <p class="legal-back"><a class="text-link" href="index.html">← ホームへ戻る</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../images/logo-angel-gold.svg" alt="ANGEL — Angel Musical Instrument (Liaoning) Co., Ltd." width="203" height="49" loading="lazy">
+        <p class="footer-tagline">匠の技による修復 · 変わらぬ価値 · 世界をつなぐ</p>
+      </div>
+
+      <div class="footer-company">
+        <p lang="en">Angel Musical Instrument (Liaoning) Co., Ltd.</p>
+        <p lang="zh-CN">安琦乐器（辽宁）有限公司</p>
+        <p>中国（遼寧）自由貿易試験区 営口エリア 新湖街55号　郵便番号 115000</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="index.html#brands">製品</a>
+        <a href="index.html#process">整備の流れ</a>
+        <a href="index.html#about">会社概要</a>
+        <a href="index.html#yingkou">営口</a>
+        <a href="index.html#contact">お問い合わせ</a>
+        <!-- 隐私政策页沿用现网站的 privacy.html -->
+        <a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p lang="en">© 2026 Angel Musical Instrument (Liaoning) Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <!-- 唯一的一段 JavaScript：只负责"滚动到视频附近时再加载并播放"。
+       defer = 等页面内容加载完再运行，不拖慢首屏 -->
+  <script src="../js/header.js" defer></script>  <!-- 首页页头半透明（2026-10-23） -->
+  
+</body>
+</html>
