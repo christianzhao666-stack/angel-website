@@ -617,15 +617,16 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
    4-8. 联系 Contact
    ===================================================================== */
 /* 2026-10-23 新增：联系区背景 = 营口厂区正面航拍（contact-facility.webp）。
+   2026-12-22：背景换成正门照片 contact-front-gate.webp，遮罩稍微调浅，让正门和公司牌匾能看清。
    上面盖两层"渐变"（linear-gradient）：
    ① 左边很深（让标题和按钮清楚易读），右边稍透一点，能隐约看到厂房；
    ② 整体再压暗一层，保持深色石墨基调。
    想换图：只改 url(...) 里的文件名；想更暗/更亮：改 rgba 最后一个数字（0~1，越大越暗）。 */
 .contact {
   background:
-    linear-gradient(90deg, rgba(18,18,18,0.96) 0%, rgba(18,18,18,0.86) 55%, rgba(18,18,18,0.72) 100%),
-    linear-gradient(rgba(18,18,18,0.35), rgba(18,18,18,0.35)),
-    url("../images/contact-facility.webp") center 40% / cover no-repeat;
+    linear-gradient(90deg, rgba(18,18,18,0.80) 0%, rgba(18,18,18,0.66) 55%, rgba(18,18,18,0.48) 100%),
+    linear-gradient(rgba(18,18,18,0.18), rgba(18,18,18,0.18)),
+    url("../images/contact-front-gate.webp") 0% 40% / cover no-repeat; /* 保左裁右：左对齐，左边的公司招牌完整保留 */
   background-color: var(--graphite);   /* 图片没加载出来时的底色 */
 }
 .contact .section-intro { margin-bottom: 48px; }
@@ -982,8 +983,8 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
   /* 手机上文字占满整行，背景照片整体压得更暗，保证可读 */
   .contact {
     background:
-      linear-gradient(rgba(18,18,18,0.90), rgba(18,18,18,0.94)),
-      url("../images/contact-facility.webp") 50% 30% / cover no-repeat;
+      linear-gradient(rgba(18,18,18,0.80), rgba(18,18,18,0.84)),
+      url("../images/contact-front-gate.webp") 0% 30% / cover no-repeat; /* 保左裁右 */
     background-color: var(--graphite);
   }
   .contact-list { grid-template-columns: 1fr; }
