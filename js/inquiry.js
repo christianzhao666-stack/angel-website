@@ -3,7 +3,7 @@
 // 当前方式：mailto（点提交后打开访客自己的邮件程序，内容已预填）。
 // 将来后端上线后：在表单上加 data-endpoint="/api/inquiry"，就会改走后端（见 backend/README-go-live.md）。
 // 收件地址只在这里改一处：
-var INQUIRY_MAILTO = 'angelpiano7788@gmail.com';
+var INQUIRY_MAILTO = 'angelmusical@icloud.com';
 
 (function () {
   var form = document.querySelector('[data-inquiry-form]');

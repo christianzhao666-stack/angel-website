@@ -298,7 +298,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
     linear-gradient(0deg, rgba(18,18,18,.85) 0%, rgba(18,18,18,0) 40%),
     linear-gradient(180deg, rgba(18,18,18,.38) 0, rgba(18,18,18,0) 170px),
     linear-gradient(rgba(18,18,18,.16), rgba(18,18,18,.16)),
-    url("../images/hero-warehouse-bright-1774.webp") 100% 55% / cover no-repeat;
+    url("../images/hero-warehouse-original-1920.webp") 100% 55% / cover no-repeat;
   background-color: var(--graphite);   /* 照片还没加载出来时的底色 */
 }
 .hero-inner {
@@ -949,7 +949,7 @@ a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
     background:
       linear-gradient(0deg, rgba(18,18,18,.90) 0%, rgba(18,18,18,.55) 55%, rgba(18,18,18,.25) 100%),
       linear-gradient(180deg, rgba(18,18,18,.22) 0, rgba(18,18,18,0) 150px),
-      url("../images/hero-warehouse-bright-1774.webp") 42% 100% / cover no-repeat;
+      url("../images/hero-warehouse-original-1920.webp") 42% 100% / cover no-repeat;
   }
   .eyebrow { align-items: flex-start; gap: 14px; }
   .eyebrow::before { width: 24px; margin-top: 0.7em; flex-shrink: 0; }
@@ -1431,20 +1431,20 @@ html:lang(ja) {
 /* 工序 I：新仓库照为 2:1 宽幅，4:3 裁切时靠右，保留右侧乐手海报（2026-12-10） */
 .step-photo img.step-photo-right { object-position: right center; }
 
-/* —— 首屏：完整显示 2:1 宽幅仓库照（2026-12-10，Chris「画面呈现的更广阔全面些」）——
+/* —— 首屏：完整显示仓库照（2026-12-10 为 2:1 宽幅；2026-12-22 换成原图，比例 3:2，故 50vw → 66.6667vw）——
    照片从页头下沿开始、按原比例 2:1 铺满宽度，左右不裁切；页头背后仍是同一张照片的上沿。 */
 .header-overlay .hero,
 .hero {
   min-height: 0;
   max-height: none;
-  height: calc(50vw + var(--header-h));
+  height: calc(66.6667vw + var(--header-h));
 }
 .hero {
   background:
     linear-gradient(90deg, rgba(18,18,18,.88) 0%, rgba(18,18,18,.62) 34%, rgba(18,18,18,.18) 62%, rgba(18,18,18,.06) 100%),
     linear-gradient(0deg, rgba(18,18,18,.55) 0%, rgba(18,18,18,0) 32%),
     linear-gradient(rgba(18,18,18,.10), rgba(18,18,18,.10)),
-    url("../images/hero-warehouse-bright-1774.webp") center var(--header-h) / 100% auto no-repeat;
+    url("../images/hero-warehouse-original-1920.webp") center var(--header-h) / 100% auto no-repeat;
 }
 .hero-inner { padding-top: calc(40px + var(--header-h)); padding-bottom: 48px; }
 .header-overlay .hero-inner { padding-top: calc(40px + var(--header-h)); }
@@ -1457,11 +1457,11 @@ html:lang(ja) {
     display: block;
   }
   .hero {
-    padding-top: calc(50vw + var(--header-h));
+    padding-top: calc(66.6667vw + var(--header-h));
     background:
-      linear-gradient(180deg, rgba(18,18,18,0) calc(50vw + var(--header-h) - 70px), rgba(18,18,18,.92) calc(50vw + var(--header-h))),
+      linear-gradient(180deg, rgba(18,18,18,0) calc(66.6667vw + var(--header-h) - 70px), rgba(18,18,18,.92) calc(66.6667vw + var(--header-h))),
       linear-gradient(rgba(18,18,18,.08), rgba(18,18,18,.08)),
-      url("../images/hero-warehouse-bright-1774.webp") center var(--header-h) / 100% auto no-repeat;
+      url("../images/hero-warehouse-original-1920.webp") center var(--header-h) / 100% auto no-repeat;
     background-color: #121212;
   }
   .hero-inner { padding-top: 28px; padding-bottom: 48px; }
